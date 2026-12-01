@@ -1,0 +1,11 @@
+{
+  "code": "def add(a, b):\n    return a - b\n\nprint(add(2, 3))\n",
+  "hypotheses": [
+    "Planning task: add two integers",
+    "Plan Step: read two values",
+    "Executing step: return their sum"
+  ],
+  "tests": [{"input": "", "expected_output": "5"}],
+  "run_tests": true,
+  "language": "python"
+}

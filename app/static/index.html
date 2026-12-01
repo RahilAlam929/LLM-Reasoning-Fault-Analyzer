@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Fault Localization System</title><link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header><div class="wrap"><p class="eyebrow">RESEARCH MVP · CODE DIAGNOSTICS</p><h1>AI Fault Localization System</h1>
+<p class="sub">Connect reasoning logs, code structure, and test evidence.</p></div></header>
+<main class="wrap">
+<section class="panel"><h2>Analyze a code-agent run</h2>
+<label>Python code<textarea id="code" spellcheck="false">def add(a, b):
+    return a - b
+
+print(add(2, 3))</textarea></label>
+<label>Reasoning / hypothesis log<textarea id="hypotheses" placeholder="One log entry per line">Planning task: add two integers
+Plan Step: read the two inputs
+Executing step: return their sum</textarea></label>
+<div class="grid">
+<label>Test input<textarea id="testInput"> </textarea></label>
+<label>Expected output<textarea id="expected">5</textarea></label>
+</div>
+<label class="check"><input type="checkbox" id="runTests" checked> Run supplied test</label>
+<p class="warning">Only run code you trust. Test execution is time-limited but is not a security sandbox.</p>
+<button id="analyze">Analyze code</button><span id="status" role="status"></span>
+</section>
+<section id="results" class="panel hidden"><h2>Diagnostic report</h2><div id="report"></div></section>
+</main>
+<footer class="wrap">Baseline diagnostics are suggestions, not proof of a defect.</footer>
+<script src="/static/app.js"></script>
+</body></html>
